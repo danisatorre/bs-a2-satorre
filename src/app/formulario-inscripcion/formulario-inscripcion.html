@@ -6,9 +6,21 @@
 
 <form class="card shadow-sm" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
   <div class="card-body">
-    <h2 class="h5 mb-3">Datos de la inscripción</h2>
+    <h2 class="h5 mb-1">{{ pasos[paso()] }}</h2>
+    <p class="text-body-secondary">Paso {{ paso() + 1 }} de {{ pasos.length }}</p>
+    <div
+      class="progress mb-4"
+      role="progressbar"
+      aria-label="Progreso del formulario"
+      [attr.aria-valuenow]="paso() + 1"
+      aria-valuemin="1"
+      [attr.aria-valuemax]="pasos.length"
+    >
+      <div class="progress-bar bg-success" [style.width.%]="((paso() + 1) / pasos.length) * 100"></div>
+    </div>
 
     <div class="row g-3">
+      @if (paso() === 0) {
       <div class="col-12 col-md-6">
         <label for="nombre" class="form-label">Nombre</label>
         <input
@@ -56,6 +68,8 @@
         />
         <div class="invalid-feedback">{{ error('fechaNacimiento') }}</div>
       </div>
+      }
+      @if (paso() === 1) {
       <div class="col-12 col-md-6">
         <label for="correo" class="form-label">Correo electrónico</label>
         <input
@@ -80,6 +94,8 @@
         />
         <div class="invalid-feedback">{{ error('telefono') }}</div>
       </div>
+      }
+      @if (paso() === 2) {
       <div class="col-12">
         <label for="curso" class="form-label">Curso</label>
         <select id="curso" class="form-select" [class]="clase('curso')" formControlName="curso">
@@ -131,13 +147,26 @@
           <div class="invalid-feedback">{{ error('condiciones') }}</div>
         </div>
       </div>
+      }
     </div>
   </div>
 
-  <div class="card-footer">
-    <button type="submit" class="btn btn-success" [disabled]="formulario.invalid">
-      Enviar inscripción
+  <div class="card-footer d-flex justify-content-between">
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      [disabled]="paso() === 0"
+      (click)="anterior()"
+    >
+      Anterior
     </button>
+    @if (paso() < pasos.length - 1) {
+      <button type="button" class="btn btn-success" (click)="siguiente()">Siguiente</button>
+    } @else {
+      <button type="submit" class="btn btn-success" [disabled]="formulario.invalid">
+        Enviar inscripción
+      </button>
+    }
   </div>
 </form>
 

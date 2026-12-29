@@ -9,6 +9,13 @@ declare const bootstrap: {
   Modal: { getOrCreateInstance(elemento: Element): { show(): void } };
 };
 
+// Campos que se comprueban antes de pasar de un paso al siguiente
+const CAMPOS_POR_PASO = [
+  ['nombre', 'apellidos', 'dni', 'fechaNacimiento'],
+  ['correo', 'telefono'],
+  ['curso', 'modalidad', 'condiciones'],
+];
+
 @Component({
   imports: [ReactiveFormsModule, DatePipe],
   selector: 'app-formulario-inscripcion',
@@ -19,6 +26,8 @@ export class FormularioInscripcion {
   protected readonly cursos = CURSOS;
   protected readonly resumen = signal<Inscripcion | null>(null);
   private readonly modal = viewChild.required<ElementRef<HTMLElement>>('modal');
+  protected readonly pasos = ['Datos personales', 'Contacto', 'Curso'];
+  protected readonly paso = signal(0);
 
   protected readonly formulario = new FormGroup({
     nombre: new FormControl('', { nonNullable: true, validators: Validators.required }),
@@ -64,6 +73,16 @@ export class FormularioInscripcion {
     return 'Revisa este campo.';
   }
 
+  protected siguiente(): void {
+    const controles = CAMPOS_POR_PASO[this.paso()].map((campo) => this.formulario.get(campo)!);
+    controles.forEach((control) => control.markAsTouched());
+    if (controles.every((control) => control.valid)) this.paso.update((n) => n + 1);
+  }
+
+  protected anterior(): void {
+    this.paso.update((n) => n - 1);
+  }
+
   protected enviar(): void {
     if (this.formulario.invalid) return;
     const { condiciones, ...datos } = this.formulario.getRawValue();
@@ -71,5 +90,6 @@ export class FormularioInscripcion {
     this.resumen.set(guardada);
     bootstrap.Modal.getOrCreateInstance(this.modal().nativeElement).show();
     this.formulario.reset();
+    this.paso.set(0);
   }
 }
