@@ -1,0 +1,62 @@
+<form class="card shadow-sm" [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+  <div class="card-body">
+    <h2 class="h5 mb-3">Datos de la inscripción</h2>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input id="nombre" type="text" class="form-control" formControlName="nombre" autocomplete="given-name" />
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="apellidos" class="form-label">Apellidos</label>
+        <input id="apellidos" type="text" class="form-control" formControlName="apellidos" autocomplete="family-name" />
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="dni" class="form-label">DNI</label>
+        <input id="dni" type="text" class="form-control" formControlName="dni" placeholder="12345678Z" />
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="fechaNacimiento" class="form-label">Fecha de nacimiento</label>
+        <input id="fechaNacimiento" type="date" class="form-control" formControlName="fechaNacimiento" />
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="correo" class="form-label">Correo electrónico</label>
+        <input id="correo" type="email" class="form-control" formControlName="correo" autocomplete="email" />
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="telefono" class="form-label">Teléfono</label>
+        <input id="telefono" type="tel" class="form-control" formControlName="telefono" autocomplete="tel-national" />
+      </div>
+      <div class="col-12">
+        <label for="curso" class="form-label">Curso</label>
+        <select id="curso" class="form-select" formControlName="curso">
+          <option value="" disabled>Elige un curso</option>
+          @for (curso of cursos; track curso) {
+            <option [value]="curso">{{ curso }}</option>
+          }
+        </select>
+      </div>
+      <fieldset class="col-12">
+        <legend class="form-label fs-6">Modalidad</legend>
+        <div class="form-check form-check-inline">
+          <input id="presencial" type="radio" class="form-check-input" value="presencial" formControlName="modalidad" />
+          <label for="presencial" class="form-check-label">Presencial</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input id="online" type="radio" class="form-check-input" value="online" formControlName="modalidad" />
+          <label for="online" class="form-check-label">Online</label>
+        </div>
+      </fieldset>
+      <div class="col-12">
+        <div class="form-check">
+          <input id="condiciones" type="checkbox" class="form-check-input" formControlName="condiciones" />
+          <label for="condiciones" class="form-check-label">Acepto las condiciones de inscripción</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <button type="submit" class="btn btn-success">Enviar inscripción</button>
+  </div>
+</form>
