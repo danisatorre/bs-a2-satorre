@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CURSOS } from '../inscripcion';
+import { InscripcionesService } from '../inscripciones';
 import { dniValido, edadMinima } from '../validadores';
 
 @Component({
@@ -9,6 +10,7 @@ import { dniValido, edadMinima } from '../validadores';
   templateUrl: './formulario-inscripcion.html',
 })
 export class FormularioInscripcion {
+  private readonly servicio = inject(InscripcionesService);
   protected readonly cursos = CURSOS;
 
   protected readonly formulario = new FormGroup({
@@ -57,6 +59,8 @@ export class FormularioInscripcion {
 
   protected enviar(): void {
     if (this.formulario.invalid) return;
-    console.log(this.formulario.getRawValue());
+    const { condiciones, ...datos } = this.formulario.getRawValue();
+    this.servicio.anadir({ ...datos, dni: datos.dni.trim().toUpperCase() });
+    this.formulario.reset();
   }
 }

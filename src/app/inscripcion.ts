@@ -1,4 +1,5 @@
 export interface Inscripcion {
+  id: number;
   nombre: string;
   apellidos: string;
   dni: string;
