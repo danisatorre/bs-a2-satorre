@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CURSOS } from '../inscripcion';
+import { dniValido } from '../validadores';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -13,7 +14,7 @@ export class FormularioInscripcion {
   protected readonly formulario = new FormGroup({
     nombre: new FormControl('', { nonNullable: true, validators: Validators.required }),
     apellidos: new FormControl('', { nonNullable: true, validators: Validators.required }),
-    dni: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    dni: new FormControl('', { nonNullable: true, validators: [Validators.required, dniValido] }),
     correo: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, Validators.email],
