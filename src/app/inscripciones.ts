@@ -13,4 +13,8 @@ export class InscripcionesService {
     this._lista.update((lista) => [...lista, nueva]);
     return nueva;
   }
+
+  eliminar(id: number): void {
+    this._lista.update((lista) => lista.filter((inscripcion) => inscripcion.id !== id));
+  }
 }

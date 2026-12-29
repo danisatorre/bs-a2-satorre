@@ -14,6 +14,7 @@
             <th scope="col">Contacto</th>
             <th scope="col">Curso</th>
             <th scope="col">Modalidad</th>
+            <th scope="col"><span class="visually-hidden">Acciones</span></th>
           </tr>
         </thead>
         <tbody>
@@ -25,6 +26,16 @@
               <td>{{ inscripcion.correo }}<br />{{ inscripcion.telefono }}</td>
               <td>{{ inscripcion.curso }}</td>
               <td class="text-capitalize">{{ inscripcion.modalidad }}</td>
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  [attr.aria-label]="'Eliminar la inscripción de ' + inscripcion.nombre"
+                  (click)="servicio.eliminar(inscripcion.id)"
+                >
+                  Eliminar
+                </button>
+              </td>
             </tr>
           }
         </tbody>
