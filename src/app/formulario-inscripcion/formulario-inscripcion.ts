@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CURSOS } from '../inscripcion';
 
 @Component({
@@ -11,18 +11,28 @@ export class FormularioInscripcion {
   protected readonly cursos = CURSOS;
 
   protected readonly formulario = new FormGroup({
-    nombre: new FormControl('', { nonNullable: true }),
-    apellidos: new FormControl('', { nonNullable: true }),
-    dni: new FormControl('', { nonNullable: true }),
-    correo: new FormControl('', { nonNullable: true }),
-    telefono: new FormControl('', { nonNullable: true }),
-    fechaNacimiento: new FormControl('', { nonNullable: true }),
-    curso: new FormControl('', { nonNullable: true }),
-    modalidad: new FormControl('', { nonNullable: true }),
-    condiciones: new FormControl(false, { nonNullable: true }),
+    nombre: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    apellidos: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    dni: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    correo: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
+    telefono: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(/^\d{9}$/)],
+    }),
+    fechaNacimiento: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    curso: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    modalidad: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    condiciones: new FormControl(false, {
+      nonNullable: true,
+      validators: Validators.requiredTrue,
+    }),
   });
 
   protected enviar(): void {
+    if (this.formulario.invalid) return;
     console.log(this.formulario.getRawValue());
   }
 }

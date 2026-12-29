@@ -57,6 +57,8 @@
   </div>
 
   <div class="card-footer">
-    <button type="submit" class="btn btn-success">Enviar inscripción</button>
+    <button type="submit" class="btn btn-success" [disabled]="formulario.invalid">
+      Enviar inscripción
+    </button>
   </div>
 </form>
