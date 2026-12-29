@@ -1,17 +1,24 @@
-import { Component, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CURSOS } from '../inscripcion';
+import { CURSOS, Inscripcion } from '../inscripcion';
 import { InscripcionesService } from '../inscripciones';
 import { dniValido, edadMinima } from '../validadores';
 
+declare const bootstrap: {
+  Modal: { getOrCreateInstance(elemento: Element): { show(): void } };
+};
+
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, DatePipe],
   selector: 'app-formulario-inscripcion',
   templateUrl: './formulario-inscripcion.html',
 })
 export class FormularioInscripcion {
   private readonly servicio = inject(InscripcionesService);
   protected readonly cursos = CURSOS;
+  protected readonly resumen = signal<Inscripcion | null>(null);
+  private readonly modal = viewChild.required<ElementRef<HTMLElement>>('modal');
 
   protected readonly formulario = new FormGroup({
     nombre: new FormControl('', { nonNullable: true, validators: Validators.required }),
@@ -60,7 +67,9 @@ export class FormularioInscripcion {
   protected enviar(): void {
     if (this.formulario.invalid) return;
     const { condiciones, ...datos } = this.formulario.getRawValue();
-    this.servicio.anadir({ ...datos, dni: datos.dni.trim().toUpperCase() });
+    const guardada = this.servicio.anadir({ ...datos, dni: datos.dni.trim().toUpperCase() });
+    this.resumen.set(guardada);
+    bootstrap.Modal.getOrCreateInstance(this.modal().nativeElement).show();
     this.formulario.reset();
   }
 }
