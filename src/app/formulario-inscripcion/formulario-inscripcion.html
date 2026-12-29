@@ -5,52 +5,124 @@
     <div class="row g-3">
       <div class="col-12 col-md-6">
         <label for="nombre" class="form-label">Nombre</label>
-        <input id="nombre" type="text" class="form-control" formControlName="nombre" autocomplete="given-name" />
+        <input
+          id="nombre"
+          type="text"
+          class="form-control"
+          [class]="clase('nombre')"
+          formControlName="nombre"
+          autocomplete="given-name"
+        />
+        <div class="invalid-feedback">{{ error('nombre') }}</div>
       </div>
       <div class="col-12 col-md-6">
         <label for="apellidos" class="form-label">Apellidos</label>
-        <input id="apellidos" type="text" class="form-control" formControlName="apellidos" autocomplete="family-name" />
+        <input
+          id="apellidos"
+          type="text"
+          class="form-control"
+          [class]="clase('apellidos')"
+          formControlName="apellidos"
+          autocomplete="family-name"
+        />
+        <div class="invalid-feedback">{{ error('apellidos') }}</div>
       </div>
       <div class="col-12 col-md-6">
         <label for="dni" class="form-label">DNI</label>
-        <input id="dni" type="text" class="form-control" formControlName="dni" placeholder="12345678Z" />
+        <input
+          id="dni"
+          type="text"
+          class="form-control"
+          [class]="clase('dni')"
+          formControlName="dni"
+          placeholder="12345678Z"
+        />
+        <div class="invalid-feedback">{{ error('dni') }}</div>
       </div>
       <div class="col-12 col-md-6">
         <label for="fechaNacimiento" class="form-label">Fecha de nacimiento</label>
-        <input id="fechaNacimiento" type="date" class="form-control" formControlName="fechaNacimiento" />
+        <input
+          id="fechaNacimiento"
+          type="date"
+          class="form-control"
+          [class]="clase('fechaNacimiento')"
+          formControlName="fechaNacimiento"
+        />
+        <div class="invalid-feedback">{{ error('fechaNacimiento') }}</div>
       </div>
       <div class="col-12 col-md-6">
         <label for="correo" class="form-label">Correo electrónico</label>
-        <input id="correo" type="email" class="form-control" formControlName="correo" autocomplete="email" />
+        <input
+          id="correo"
+          type="email"
+          class="form-control"
+          [class]="clase('correo')"
+          formControlName="correo"
+          autocomplete="email"
+        />
+        <div class="invalid-feedback">{{ error('correo') }}</div>
       </div>
       <div class="col-12 col-md-6">
         <label for="telefono" class="form-label">Teléfono</label>
-        <input id="telefono" type="tel" class="form-control" formControlName="telefono" autocomplete="tel-national" />
+        <input
+          id="telefono"
+          type="tel"
+          class="form-control"
+          [class]="clase('telefono')"
+          formControlName="telefono"
+          autocomplete="tel-national"
+        />
+        <div class="invalid-feedback">{{ error('telefono') }}</div>
       </div>
       <div class="col-12">
         <label for="curso" class="form-label">Curso</label>
-        <select id="curso" class="form-select" formControlName="curso">
+        <select id="curso" class="form-select" [class]="clase('curso')" formControlName="curso">
           <option value="" disabled>Elige un curso</option>
           @for (curso of cursos; track curso) {
             <option [value]="curso">{{ curso }}</option>
           }
         </select>
+        <div class="invalid-feedback">{{ error('curso') }}</div>
       </div>
       <fieldset class="col-12">
         <legend class="form-label fs-6">Modalidad</legend>
         <div class="form-check form-check-inline">
-          <input id="presencial" type="radio" class="form-check-input" value="presencial" formControlName="modalidad" />
+          <input
+            id="presencial"
+            type="radio"
+            class="form-check-input"
+            [class]="clase('modalidad')"
+            value="presencial"
+            formControlName="modalidad"
+          />
           <label for="presencial" class="form-check-label">Presencial</label>
         </div>
         <div class="form-check form-check-inline">
-          <input id="online" type="radio" class="form-check-input" value="online" formControlName="modalidad" />
+          <input
+            id="online"
+            type="radio"
+            class="form-check-input"
+            [class]="clase('modalidad')"
+            value="online"
+            formControlName="modalidad"
+          />
           <label for="online" class="form-check-label">Online</label>
         </div>
+        @if (error('modalidad')) {
+          <div class="text-danger small">{{ error('modalidad') }}</div>
+        }
       </fieldset>
       <div class="col-12">
         <div class="form-check">
-          <input id="condiciones" type="checkbox" class="form-check-input" formControlName="condiciones" />
+          <input
+            id="condiciones"
+            type="checkbox"
+            class="form-check-input"
+            [class]="clase('condiciones')"
+            formControlName="condiciones"
+          />
           <label for="condiciones" class="form-check-label">Acepto las condiciones de inscripción</label>
+          <div class="invalid-feedback">{{ error('condiciones') }}</div>
         </div>
       </div>
     </div>

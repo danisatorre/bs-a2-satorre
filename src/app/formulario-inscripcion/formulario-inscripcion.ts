@@ -35,6 +35,26 @@ export class FormularioInscripcion {
     }),
   });
 
+  // Clases de Bootstrap según el estado del campo
+  protected clase(campo: string): string {
+    const control = this.formulario.get(campo)!;
+    if (!control.touched) return '';
+    return control.valid ? 'is-valid' : 'is-invalid';
+  }
+
+  // Mensaje del primer error del campo, o cadena vacía si no hay que mostrar nada
+  protected error(campo: string): string {
+    const control = this.formulario.get(campo)!;
+    if (!control.touched || control.valid) return '';
+    if (control.hasError('required')) return 'Este campo es obligatorio.';
+    if (control.hasError('email')) return 'El correo no tiene un formato válido.';
+    if (control.hasError('pattern')) return 'El teléfono debe tener 9 dígitos.';
+    if (control.hasError('dniFormato')) return 'Escribe 8 números y una letra.';
+    if (control.hasError('dniLetra')) return 'La letra no corresponde a ese número.';
+    if (control.hasError('edadMinima')) return 'Debes tener al menos 16 años.';
+    return 'Revisa este campo.';
+  }
+
   protected enviar(): void {
     if (this.formulario.invalid) return;
     console.log(this.formulario.getRawValue());
