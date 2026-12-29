@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CURSOS } from '../inscripcion';
-import { dniValido } from '../validadores';
+import { dniValido, edadMinima } from '../validadores';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -23,7 +23,10 @@ export class FormularioInscripcion {
       nonNullable: true,
       validators: [Validators.required, Validators.pattern(/^\d{9}$/)],
     }),
-    fechaNacimiento: new FormControl('', { nonNullable: true, validators: Validators.required }),
+    fechaNacimiento: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, edadMinima(16)],
+    }),
     curso: new FormControl('', { nonNullable: true, validators: Validators.required }),
     modalidad: new FormControl('', { nonNullable: true, validators: Validators.required }),
     condiciones: new FormControl(false, {
