@@ -1,0 +1,34 @@
+<section class="mt-5">
+  <h2 class="h5">Inscripciones realizadas ({{ servicio.lista().length }})</h2>
+
+  @if (servicio.lista().length === 0) {
+    <p class="text-body-secondary">Todavía no hay inscripciones.</p>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">DNI</th>
+            <th scope="col">Nacimiento</th>
+            <th scope="col">Contacto</th>
+            <th scope="col">Curso</th>
+            <th scope="col">Modalidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (inscripcion of servicio.lista(); track inscripcion.id) {
+            <tr>
+              <td>{{ inscripcion.nombre }} {{ inscripcion.apellidos }}</td>
+              <td>{{ inscripcion.dni }}</td>
+              <td>{{ inscripcion.fechaNacimiento | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ inscripcion.correo }}<br />{{ inscripcion.telefono }}</td>
+              <td>{{ inscripcion.curso }}</td>
+              <td class="text-capitalize">{{ inscripcion.modalidad }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
